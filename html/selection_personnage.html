@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choisis ton personnage</title>
+<style>
+  :root {
+    --fond: #1d1b2e;
+    --carte: #2a2742;
+    --texte: #f4f1fa;
+    --accent: #ffd166;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 24px 16px;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    text-align: center;
+  }
+
+  h1 { margin: 0 0 8px; }
+
+  #grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    max-width: 760px;
+    margin: 24px auto;
+  }
+
+  .carte {
+    background: var(--carte);
+    color: var(--texte);
+    border: 3px solid transparent;
+    border-radius: 12px;
+    padding: 16px 12px;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .carte:hover { border-color: #6b6690; }
+  .carte:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .carte.choisi {
+    border-color: var(--accent);
+    transform: scale(1.04);
+  }
+
+  .visuel { font-size: 56px; height: 96px; line-height: 96px; }
+  .visuel img { max-width: 96px; max-height: 96px; vertical-align: middle; }
+
+  .nom { font-size: 20px; font-weight: bold; margin: 8px 0 4px; }
+  .description { font-size: 14px; opacity: 0.85; }
+
+  #message { min-height: 24px; margin-bottom: 16px; }
+
+  #boutonJouer {
+    background: var(--accent);
+    color: #1d1b2e;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 32px;
+    font: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  #boutonJouer:disabled { opacity: 0.4; cursor: not-allowed; }
+</style>
+</head>
+<body>
+
+<h1>Choisis ton personnage</h1>
+<p>Clique sur un personnage, puis sur Jouer.</p>
+
+<div id="grille"></div>
+<p id="message"></p>
+<button id="boutonJouer" onclick="commencerPartie()" disabled>Jouer</button>
+
+<script>
+  // Liste des personnages.
+  // Pour utiliser une image, écris son chemin dans "image" (ex : "images/chevalier.png").
+  // Si "image" est vide, le symbole est affiché à la place.
+  var personnages = [
+    { id: "chevalier", nom: "Chevalier", description: "Solide et courageux.", symbole: "🛡️", image: "" },
+    { id: "magicienne", nom: "Magicienne", description: "Rusée et rapide.", symbole: "🔮", image: "" },
+    { id: "archer", nom: "Archer", description: "Précis de loin.", symbole: "🏹", image: "" },
+    { id: "robot", nom: "Robot", description: "Jamais fatigué.", symbole: "🤖", image: "" }
+  ];
+
+  var personnageChoisi = null;
+
+  // Lit le choix sauvegardé (null s’il n’y en a pas)
+  function chargerChoix() {
+    try {
+      return localStorage.getItem("personnageChoisi");
+    } catch (erreur) {
+      return null;
+    }
+  }
+
+  // Sauvegarde le choix pour que le jeu puisse le relire
+  function sauvegarderChoix(id) {
+    try {
+      localStorage.setItem("personnageChoisi", id);
+    } catch (erreur) {
+      // Si le stockage est bloqué, le choix reste seulement en mémoire
+    }
+  }
+
+  // Cherche un personnage à partir de son id
+  function trouverPersonnage(id) {
+    for (var i = 0; i < personnages.length; i++) {
+      if (personnages[i].id === id) {
+        return personnages[i];
+      }
+    }
+    return null;
+  }
+
+  // Dessine les cartes dans la page
+  function afficherPersonnages() {
+    var texte = "";
+
+    for (var i = 0; i < personnages.length; i++) {
+      var p = personnages[i];
+      var classe = "carte";
+      if (p.id === personnageChoisi) {
+        classe = "carte choisi";
+      }
+
+      var visuel = p.symbole;
+      if (p.image !== "") {
+        visuel = '<img src="' + p.image + '" alt="' + p.nom + '">';
+      }
+
+      texte += '<button class="' + classe + '" onclick="choisirPersonnage(\'' + p.id + '\')">';
+      texte += '<div class="visuel">' + visuel + '</div>';
+      texte += '<div class="nom">' + p.nom + '</div>';
+      texte += '<div class="description">' + p.description + '</div>';
+      texte += '</button>';
+    }
+
+    document.getElementById("grille").innerHTML = texte;
+  }
+
+  // Appelée quand on clique sur une carte
+  function choisirPersonnage(id) {
+    personnageChoisi = id;
+    sauvegarderChoix(id);
+    afficherPersonnages();
+    document.getElementById("message").textContent = "Personnage choisi : " + trouverPersonnage(id).nom;
+    document.getElementById("boutonJouer").disabled = false;
+  }
+
+  // Appelée quand on clique sur Jouer
+  function commencerPartie() {
+    if (personnageChoisi === null) {
+      return;
+    }
+    // À brancher avec le jeu d’Axel : remplace la ligne suivante par
+    // window.location.href = "jeu.html";
+    document.getElementById("message").textContent = "C’est parti avec " + trouverPersonnage(personnageChoisi).nom + " !";
+  }
+
+  // Au chargement : on retrouve le choix précédent s’il existe
+  var ancienChoix = chargerChoix();
+  if (trouverPersonnage(ancienChoix) !== null) {
+    personnageChoisi = ancienChoix;
+    document.getElementById("message").textContent = "Personnage choisi : " + trouverPersonnage(ancienChoix).nom;
+    document.getElementById("boutonJouer").disabled = false;
+  }
+  afficherPersonnages();
+</script>
+
+</body>
+</html>
