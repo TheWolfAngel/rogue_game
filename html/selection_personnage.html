@@ -160,15 +160,12 @@
   }
 
   // Appelée quand on clique sur Jouer
-  function commencerPartie() {
+ function commencerPartie() {
     if (personnageChoisi === null) {
-      return;
+        return;
     }
-    // À brancher avec le jeu d’Axel : remplace la ligne suivante par
-    // window.location.href = "jeu.html";
-    document.getElementById("message").textContent = "C’est parti avec " + trouverPersonnage(personnageChoisi).nom + " !";
-  }
-
+    window.location.href = "rogue_ouverture.html";
+}
   // Au chargement : on retrouve le choix précédent s’il existe
   var ancienChoix = chargerChoix();
   if (trouverPersonnage(ancienChoix) !== null) {
