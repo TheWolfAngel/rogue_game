@@ -34,3 +34,11 @@ export let potions = [];
 export function setGameOver(value){
  gameOver = value;
 }
+
+//======== Etage et escalier ========//
+export let floor = 1;
+export let stairs = { x: 0, y:0 };
+export function setFloor(value)
+{
+    floor = value;
+}

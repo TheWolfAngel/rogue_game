@@ -152,3 +152,9 @@ h1 {
 .cell.explored {
     opacity: 0.4;
 }
+
+/* ===== Escalier ====*/
+.cell.stairs{
+    color: #9be37a;
+    font-weight: bold;
+}

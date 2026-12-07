@@ -1,4 +1,4 @@
-import { player, enemies, gameOver } from "./state.js";
+import { player, enemies, gameOver, floor } from "./state.js";
 import { canMove } from "./map.js";
 import { damagePlayer } from "./combat.js";
 import { addMessage } from "./journal.js";
@@ -10,7 +10,7 @@ function createEnemy(x, y){
     let enemy={
         x: x,
         y: y,
-        hp:3,
+        hp: 2 + floor,
         damage: 1,
         gold: 10,
         detected: false

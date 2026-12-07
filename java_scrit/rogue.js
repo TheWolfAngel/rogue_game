@@ -6,12 +6,16 @@ import {
     gameOver,
     enemies,
     potions,
-    setGameOver
+    setGameOver,
+    floor,
+    setFloor,
+    stairs
 } from "./state.js";
 
 import {
     generateRooms,
-    canMove
+    canMove,
+    placeStairs
 } from "./map.js";
 
 import { addMessage } from "./journal.js";
@@ -129,6 +133,13 @@ function drawMap() {
                 cell.textContent = "E";
                 cell.classList.add("enemy");
             }
+            //Escalier
+
+            else if (x === stairs.x && y === stairs.y){
+                cell.textContent = ">";
+                cell.classList.add("stairs");
+            
+            }
             // POTION
             else if (isPotionAt(x, y)){
                 cell.textContent="!";
@@ -153,13 +164,28 @@ function drawMap() {
     gameOverMessage.textContent = "VOUS ÊTES MORT";
     gameOverMessage.classList.add("game-over");
     game.appendChild(gameOverMessage);
+
+    const restartMessage = document.createElement("p");
+    restartMessage.textContent = "Appuyer sur R pour rejouer";
+    restartMessage.classList.add("game-over");
+    game.appendChild(restartMessage);
 }
     document.getElementById("stats").textContent =
-    "PV : " + player.hp + " / " + player.maxHp +
+    "Etage : " + floor +
+    "| PV : " + player.hp + " / " + player.maxHp +
     " | Or : " + player.gold +
     "| Potions: " + player.potions;
 }
+//===== Prendre l'escalier ====/
 
+function checkStairs(){
+    if (player.x === stairs.x && player.y ===stairs.y) {
+        setFloor(floor + 1);
+        addMessage("Vous descendez à l'etage " + floor + " !", "success");
+        startFloor();
+        
+    }
+}
 // ========================================
 // CONTROLES
 // ========================================
@@ -191,14 +217,37 @@ document.addEventListener("keydown", function(event) {
     else if (event.key.toLowerCase() === "h"){
         usePotion();
     }
-});
+    else if (event.key.toLowerCase() === "r" && gameOver){
+        player.hp = player.maxHp;
+        player.gold = 0;
+        player.potions = 0;
+        setFloor(1);
+        setGameOver(false);
+        addMessage("Nouvelle partie !", "info");
+        startFloor();
+    }
 
+    //=== Vérifier si le joueur est sur l'escalier ====//
+    checkStairs();
+
+});
+//======= Créer un etage =======//
+
+function startFloor(){
+    //Enlever les potions de l'etage precedent
+    potions.length = 0;
+
+    let rooms = generateRooms();
+    placePlayer(rooms);
+    placeEnemies(rooms);
+    placePotions(rooms);
+    placeStairs(rooms);
+
+    //Brouillard remis à zero 
+    initFog();
+    drawMap();
+}
 // ========================================
 // DEMARRER LE JEU
 // ========================================
-let rooms = generateRooms();
-placePlayer(rooms);
-placeEnemies(rooms);
-placePotions(rooms);
-initFog(); //initialisation du brouillard 
-drawMap();
+startFloor();
