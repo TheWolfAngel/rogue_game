@@ -30,3 +30,27 @@ function basculerSon(event) {
 
 document.addEventListener("keydown", demarrerMusique);
 document.addEventListener("keydown", basculerSon);
+// ========================================
+// BRUITAGES
+// ========================================
+const sonAttaque = new Audio("../sons/attaque.mp3");
+const sonPotion = new Audio("../sons/potion.mp3");
+const sonMort = new Audio("../sons/mort.mp3");
+
+function jouerSon(son) {
+    son.muted = musique.muted;
+    son.currentTime = 0;
+    son.play().catch(function () {});
+}
+
+export function jouerAttaque() {
+    jouerSon(sonAttaque);
+}
+
+export function jouerPotion() {
+    jouerSon(sonPotion);
+}
+
+export function jouerMort() {
+    jouerSon(sonMort);
+}

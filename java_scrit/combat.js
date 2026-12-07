@@ -1,9 +1,10 @@
-import { 
+import {
     player,
     enemies,
     setGameOver
- } from "./state.js";
- import { addMessage } from "./journal.js";
+} from "./state.js";
+import { addMessage } from "./journal.js";
+import { jouerAttaque, jouerMort } from "./sons.js";
 
 // ========================================
 // INFLIGER DES DEGATS AU JOUEUR
@@ -21,7 +22,8 @@ export function damagePlayer(damage, drawMap) {
     // Vérifier si le joueur est mort
     if (player.hp <= 0) {
         player.hp = 0;
-       setGameOver(true);
+        setGameOver(true);
+        jouerMort();
         addMessage("Vous êtes mort !", "combat");
         addMessage("Fin de la partie.", "combat");
     }
@@ -31,18 +33,19 @@ export function damagePlayer(damage, drawMap) {
 // ========================================
 //  ATTAQUER LES ENNEMIS
 // ========================================
-export function attackEnemy(enemyIndex, drawMap){
+export function attackEnemy(enemyIndex, drawMap) {
     let enemy = enemies[enemyIndex];
     //infliger degat
     enemy.hp = enemy.hp - 1;
+    jouerAttaque();
     //verifier si mort
-    if(enemy.hp <= 0){
+    if (enemy.hp <= 0) {
         player.gold = player.gold + enemy.gold;
         enemies.splice(enemyIndex, 1);
         addMessage("Gobelin vaincu !", "success");
         addMessage("Vous obtenez 10 pièces d'or.", "success");
     }
-    else{
+    else {
         addMessage("L'ennemi subit des dégâts. PV restants : " + enemy.hp,
             "combat");
     }
