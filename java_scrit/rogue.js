@@ -16,6 +16,8 @@ import {
 
 import { addMessage } from "./journal.js";
 
+import { getPlayerSymbol } from "./personnages.js";
+
 import {
     placePlayer,
     movePlayer
@@ -119,7 +121,7 @@ function drawMap() {
                 x === player.x &&
                 y === player.y
             ) {
-                cell.textContent = "@";
+               cell.textContent = getPlayerSymbol();
                 cell.classList.add("player");
             }
             // ENNEMI
