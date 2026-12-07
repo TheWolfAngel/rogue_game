@@ -19,6 +19,7 @@ import {
 } from "./map.js";
 
 import { addMessage } from "./journal.js";
+import { drawCanvas } from "./affichage.js";
 
 import { getPlayerSymbol } from "./personnages.js";
 
@@ -175,6 +176,7 @@ function drawMap() {
     "| PV : " + player.hp + " / " + player.maxHp +
     " | Or : " + player.gold +
     "| Potions: " + player.potions;
+    drawCanvas();
 }
 //===== Prendre l'escalier ====/
 

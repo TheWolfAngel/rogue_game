@@ -158,3 +158,15 @@ h1 {
     color: #9be37a;
     font-weight: bold;
 }
+
+/* ===== Nouvelle interface (canvas) ===== */
+#game {
+    display: none;
+}
+#stats{
+    display: none;
+}
+#canvas {
+    max-width: 100%;
+    border: 2px solid #7a6a8c;
+}
