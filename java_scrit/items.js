@@ -1,5 +1,8 @@
+
 import { player, potions } from "./state.js";
 import { addMessage } from "./journal.js";
+import { jouerPotion } from "./sons.js";
+
 
 // ========================================
 // CRÉER LES POTIONS
@@ -44,6 +47,7 @@ export function isPotionAt(x, y) {
 // ========================================
 // COLLECT DES POTIONS
 // ========================================
+
 export function collectPotion(x, y) {
     for (let i = 0; i < potions.length; i++) {
         if (
@@ -51,6 +55,7 @@ export function collectPotion(x, y) {
             potions[i].y === y
         ) {
             player.potions++;
+            jouerPotion();
             addMessage(
                 "Vous avez ramassé une potion de soin !",
                 "success"

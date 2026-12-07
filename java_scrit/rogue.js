@@ -17,6 +17,7 @@ import {
 import { addMessage } from "./journal.js";
 
 import { getPlayerSymbol } from "./personnages.js";
+import "./sons.js";
 
 import {
     placePlayer,
