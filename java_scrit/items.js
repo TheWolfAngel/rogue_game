@@ -2,6 +2,7 @@
 import { player, potions } from "./state.js";
 import { addMessage } from "./journal.js";
 import { jouerPotion } from "./sons.js";
+import { compterPotion } from "./scores.js";
 
 
 // ========================================
@@ -56,6 +57,7 @@ export function collectPotion(x, y) {
         ) {
             player.potions++;
             jouerPotion();
+            compterPotion();
             addMessage(
                 "Vous avez ramassé une potion de soin !",
                 "success"
