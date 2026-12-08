@@ -46,6 +46,9 @@
   .carte:hover { border-color: #6b6690; }
   .carte:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
+    .carte.prise { opacity: 0.35; cursor: not-allowed; }
+
+
   .carte.choisi {
     border-color: var(--accent);
     transform: scale(1.04);
@@ -59,7 +62,7 @@
 
   #message { min-height: 24px; margin-bottom: 16px; }
 
-  #boutonJouer {
+  #boutonJouer,#boutonDuo {
     background: var(--accent);
     color: #1d1b2e;
     border: none;
@@ -71,17 +74,18 @@
     cursor: pointer;
   }
 
-  #boutonJouer:disabled { opacity: 0.4; cursor: not-allowed; }
+  #boutonJouer:disabled,#boutonDuo:disabled  { opacity: 0.4; cursor: not-allowed; }
 </style>
 </head>
 <body>
 
-<h1>Choisis ton personnage</h1>
-<p>Clique sur un personnage, puis sur Jouer.</p>
+<h1 id="titre">Choisis ton personnage</h1>
+<p id="consigne">Clique sur un personnage, puis sur Jouer.</p>
 
 <div id="grille"></div>
 <p id="message"></p>
-<button id="boutonJouer" onclick="commencerPartie()" disabled>Jouer</button>
+<button id="boutonJouer" onclick="commencerPartie('solo')" disabled>Jouer seul</button>
+<button id="boutonDuo" onclick="commencerPartie('duo')" disabled>Jouer à deux</button>
 
 <script>
   // Liste des personnages.
@@ -95,6 +99,10 @@
   ];
 
   var personnageChoisi = null;
+
+  // Mode duo : 1 = le joueur 1 choisit, 2 = le joueur 2 choisit
+  var etape = 1;
+  var personnageJoueur2 = null;
 
   // Lit le choix sauvegardé (null s’il n’y en a pas)
   function chargerChoix() {
@@ -131,8 +139,17 @@
     for (var i = 0; i < personnages.length; i++) {
       var p = personnages[i];
       var classe = "carte";
-      if (p.id === personnageChoisi) {
+      var nom = p.nom;
+      if (etape === 1 && p.id === personnageChoisi) {
         classe = "carte choisi";
+      }
+      if (etape === 2 && p.id === personnageChoisi) {
+        classe = "carte prise";
+        nom = p.nom + " (J1)";
+      }
+      if (etape === 2 && p.id === personnageJoueur2) {
+        classe = "carte choisi";
+        nom = p.nom + " (J2)";
       }
 
       var visuel = p.symbole;
@@ -142,7 +159,7 @@
 
       texte += '<button class="' + classe + '" onclick="choisirPersonnage(\'' + p.id + '\')">';
       texte += '<div class="visuel">' + visuel + '</div>';
-      texte += '<div class="nom">' + p.nom + '</div>';
+      texte += '<div class="nom">' + nom + '</div>';
       texte += '<div class="description">' + p.description + '</div>';
       texte += '</button>';
     }
@@ -152,26 +169,74 @@
 
   // Appelée quand on clique sur une carte
   function choisirPersonnage(id) {
+        // Le joueur 2 choisit
+    if (etape === 2) {
+      // Il ne peut pas prendre le personnage du joueur 1
+      if (id === personnageChoisi) {
+        return;
+      }
+      personnageJoueur2 = id;
+      try {
+        localStorage.setItem("personnageJoueur2", id);
+      } catch (erreur) {
+        // Si le stockage est bloqué, le J2 aura le symbole par défaut
+      }
+      afficherPersonnages();
+      document.getElementById("message").textContent =
+        "Joueur 1 : " + trouverPersonnage(personnageChoisi).nom +
+        " | Joueur 2 : " + trouverPersonnage(id).nom;
+      document.getElementById("boutonDuo").disabled = false;
+      return;
+    }
+
+    // Le joueur 1 choisit
     personnageChoisi = id;
     sauvegarderChoix(id);
     afficherPersonnages();
     document.getElementById("message").textContent = "Personnage choisi : " + trouverPersonnage(id).nom;
     document.getElementById("boutonJouer").disabled = false;
+    document.getElementById("boutonDuo").disabled = false;
   }
 
   // Appelée quand on clique sur Jouer
- function commencerPartie() {
+  function commencerPartie(mode) {
     if (personnageChoisi === null) {
         return;
     }
+
+        // Duo : on passe d'abord au choix du joueur 2
+    if (mode === "duo" && etape === 1) {
+      etape = 2;
+      document.getElementById("titre").textContent = "Joueur 2 : choisis ton personnage";
+      document.getElementById("consigne").textContent = "Le personnage du joueur 1 n'est plus disponible.";
+      document.getElementById("message").textContent = "Joueur 1 : " + trouverPersonnage(personnageChoisi).nom;
+      document.getElementById("boutonJouer").style.display = "none";
+      document.getElementById("boutonDuo").textContent = "Lancer la partie à deux";
+      document.getElementById("boutonDuo").disabled = true;
+      afficherPersonnages();
+      return;
+    }
+    // Duo : il faut que le joueur 2 ait choisi
+    if (mode === "duo" && personnageJoueur2 === null) {
+      return;
+    }
+
+    // Mémoriser le mode : "solo" ou "duo"
+    try {
+      localStorage.setItem("modeJeu", mode);
+    } catch (erreur) {
+      // Si le stockage est bloqué, on joue en solo
+    }
     window.location.href = "rogue_ouverture.html";
 }
+
   // Au chargement : on retrouve le choix précédent s’il existe
   var ancienChoix = chargerChoix();
   if (trouverPersonnage(ancienChoix) !== null) {
     personnageChoisi = ancienChoix;
     document.getElementById("message").textContent = "Personnage choisi : " + trouverPersonnage(ancienChoix).nom;
     document.getElementById("boutonJouer").disabled = false;
+    document.getElementById("boutonDuo").disabled = false;
   }
   afficherPersonnages();
 </script>
