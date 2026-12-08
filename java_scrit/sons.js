@@ -54,3 +54,39 @@ export function jouerPotion() {
 export function jouerMort() {
     jouerSon(sonMort);
 }
+
+// ========================================
+// SON SUR TELEPHONE (iPhone)
+// ========================================
+let sonsDebloques = false;
+
+// Safari demande un vrai toucher pour autoriser chaque son.
+// Au premier toucher, on "réveille" les bruitages en silence.
+function debloquerSons() {
+    if (sonsDebloques) {
+        return;
+    }
+    sonsDebloques = true;
+
+    const tousLesSons = [sonAttaque, sonPotion, sonMort];
+    for (let i = 0; i < tousLesSons.length; i++) {
+        const son = tousLesSons[i];
+        son.muted = true;
+        const promesse = son.play();
+        promesse.then(function () {
+            son.pause();
+            son.currentTime = 0;
+        });
+        promesse.catch(function () {
+            sonsDebloques = false;
+        });
+    }
+}
+
+function premierToucher() {
+    demarrerMusique();
+    debloquerSons();
+}
+
+document.addEventListener("touchend", premierToucher);
+document.addEventListener("pointerup", premierToucher);
