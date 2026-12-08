@@ -1,0 +1,73 @@
+/* Cadre des meilleurs scores */
+.scores-cadre {
+    background: #1d1b2e;
+    color: #f4f1fa;
+    border: 3px solid #ffd166;
+    border-radius: 12px;
+    padding: 24px;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    text-align: center;
+}
+
+/* Position au centre de l'écran (fenêtre affichée à la mort) */
+.scores-fenetre {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+.scores-cadre h2 {
+    color: #ffd166;
+    margin: 0 0 16px;
+}
+
+.scores-cadre table {
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    margin: 0 auto;
+}
+
+.scores-cadre th {
+    color: #ffd166;
+    padding: 4px 14px;
+}
+
+.scores-cadre td {
+    background: #2a2742;
+    padding: 10px 14px;
+}
+
+.scores-cadre td:first-child {
+    border-radius: 8px 0 0 8px;
+}
+
+.scores-cadre td:last-child {
+    border-radius: 0 8px 8px 0;
+}
+
+.scores-ok {
+    margin-top: 12px;
+    padding: 6px 24px;
+}
+
+/* Bouton pour revoir les scores */
+.scores-bouton {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 5;
+    background: #1d1b2e;
+    color: #ffd166;
+    border: 2px solid #ffd166;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.scores-bouton:hover {
+    background: #2a2742;
+}

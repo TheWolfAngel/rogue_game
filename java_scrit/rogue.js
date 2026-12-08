@@ -28,6 +28,9 @@ import { drawCanvas } from "./affichage.js";
 
 import { getPlayerSymbol } from "./personnages.js";
 
+import "./sons.js";
+import "./mobile.js";
+
 import {
     placePlayer,
     movePlayer
