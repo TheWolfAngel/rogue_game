@@ -170,3 +170,14 @@ h1 {
     max-width: 100%;
     border: 2px solid #7a6a8c;
 }
+
+/* ===== Minicarte (à côté du jeu) ===== */
+#minimap {
+    display: block;
+    margin: 0 auto 10px;
+    border: 2px solid #7a6a8c;
+}
+
+#messages {
+    height: 300px;
+}

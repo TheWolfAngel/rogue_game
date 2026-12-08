@@ -1,5 +1,4 @@
-import { player, enemies, gameOver, floor } from "./state.js";
-import { canMove } from "./map.js";
+import { player, enemies, gameOver, floor, getAlivePlayers, isPlayerAt, getName } from "./state.js";import { canMove } from "./map.js";
 import { damagePlayer } from "./combat.js";
 import { addMessage } from "./journal.js";
 
@@ -66,11 +65,28 @@ function calculateDistance(x1, y1, x2, y2){
 }
 
 // ========================================
+//   TROUVER LE JOUEUR LE PLUS PROCHE
+// ========================================
+function getTarget(enemy) {
+    let target = null;
+    let bestDistance = 9999;
+    for (let p of getAlivePlayers()) {
+        let distance = calculateDistance(enemy.x, enemy.y, p.x, p.y);
+        if (distance < bestDistance) {
+            bestDistance = distance;
+            target = p;
+        }
+    }
+    return target;
+}
+
+
+// ========================================
 //   DETECTION DU JOUEUR
 // ========================================
-function canEnemySeePlayer(enemy){
+function canEnemySeePlayer(enemy, target){
     let distance= calculateDistance(
-        enemy.x, enemy.y, player.x, player.y
+        enemy.x, enemy.y, target.x, target.y
     );
     if(distance<=5){
         return true;
@@ -81,9 +97,9 @@ function canEnemySeePlayer(enemy){
 // ========================================
 //  DEPLACEMENT ENNEMIS
 // ========================================
-function moveEnemy(enemy){
-    let differenceX = player.x - enemy.x;
-    let differenceY = player.y - enemy.y;
+function moveEnemy(enemy, target){                                   // ← CHANGÉ
+    let differenceX = target.x - enemy.x;                            // ← CHANGÉ
+    let differenceY = target.y - enemy.y;                            // ← CHANGÉ
     let newX= enemy.x;
     let newY= enemy.y;
     //deplace horizon
@@ -94,7 +110,7 @@ function moveEnemy(enemy){
         else if( differenceX < 0){
             newX = enemy.x - 1;
         }
-        if (canMove(newX, newY) && getEnemyAt(newX, newY)=== -1 && (newX !== player.x || newY !== player.y)){
+        if (canMove(newX, newY) && getEnemyAt(newX, newY)=== -1 && !isPlayerAt(newX, newY)){   // ← CHANGÉ
             enemy.x = newX;
             return;
         }
@@ -108,7 +124,7 @@ function moveEnemy(enemy){
     else if (differenceY<0){
         newY = enemy.y -1;
     }
-    if (canMove(newX, newY) && getEnemyAt(newX, newY) === -1){
+    if (canMove(newX, newY) && getEnemyAt(newX, newY) === -1 && !isPlayerAt(newX, newY)){      // ← CHANGÉ
         enemy.y = newY;
         return;
     }
@@ -122,7 +138,7 @@ function moveEnemy(enemy){
         else if(differenceX<0){
             newX = enemy.x -1;
         }
-        if(canMove(newX, newY) && getEnemyAt(newX, newY)=== -1){
+        if(canMove(newX, newY) && getEnemyAt(newX, newY)=== -1 && !isPlayerAt(newX, newY)){    // ← CHANGÉ
             enemy.x = newX;
         }
     }
@@ -137,16 +153,20 @@ export function enemyTurn(drawMap){
     }
     for(let i=0; i<enemies.length; i++){
         let enemy = enemies[i];
-        let distance = calculateDistance(enemy.x, enemy.y, player.x, player.y);
-      // L'ennemi attaque si le joueur est adjacent
+                // Le joueur le plus proche
+        let target = getTarget(enemy);
+        if (target === null) {
+            return;
+        }
+        let distance = calculateDistance(enemy.x, enemy.y, target.x, target.y);      // L'ennemi attaque si le joueur est adjacent
         if (distance <= 1) {
-    addMessage("Un ennemi attaque le joueur !", "combat");
-    damagePlayer(enemy.damage, drawMap);
+addMessage("Un ennemi attaque " + getName(target) + " !", "combat");    
+damagePlayer(target, enemy.damage, drawMap);
     // Arrêter le tour si le joueur est mort
     if (gameOver) {return;}
 }
         // L'ennemi détecte le joueur
-        else if (canEnemySeePlayer(enemy)) {
+        else if (canEnemySeePlayer(enemy, target)) {
             if (enemy.detected === false) {
                 addMessage("Un ennemi vous a repéré !", "warning");
                 enemy.detected = true;
@@ -154,7 +174,7 @@ export function enemyTurn(drawMap){
             // Mémoriser sa position avant son déplacement
             let oldX = enemy.x;
             let oldY = enemy.y;
-            moveEnemy(enemy);
+            moveEnemy(enemy, target);
             // Vérifier si l'ennemi a bougé
             if (oldX !== enemy.x || oldY !== enemy.y) {
                 addMessage("Un ennemi se rapproche de vous.", "info");
