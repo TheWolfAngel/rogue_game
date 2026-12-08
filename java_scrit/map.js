@@ -1,7 +1,8 @@
 import{
     mapWidth,
     mapHeight,
-    map
+    map,
+    stairs
 } from "./state.js";
 
 // ========================================
@@ -177,4 +178,12 @@ export function canMove(x, y) {
         return false;
     }
     return true;
+}
+
+//====== Placer l'escalier ======//
+export function placeStairs(rooms) {
+    let lastRoom = rooms[rooms.length - 1];
+    //Dans un coin de de la salle
+    stairs.x = lastRoom.x + 1;
+    stairs.y = lastRoom.y + 1;
 }

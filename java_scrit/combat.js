@@ -1,7 +1,12 @@
 import {
     player,
+    player2,
+    duo,
     enemies,
-    setGameOver
+    gameOver,
+    setGameOver,
+    getAlivePlayers,
+    getName
 } from "./state.js";
 import { addMessage } from "./journal.js";
 import { jouerAttaque, jouerMort } from "./sons.js";
@@ -15,7 +20,7 @@ let scoreEnregistre = false;
 function montrerScores() {
     const zone = document.createElement("div");
     zone.id = "scores";
-   zone.classList.add("scores-fenetre");
+    zone.classList.add("scores-fenetre");
     document.body.appendChild(zone);
 
     afficherScores("scores");
@@ -42,34 +47,46 @@ function enregistrerScore() {
     if (nom === null || nom === "") {
         nom = "Joueur";
     }
-    saveScore(nom, player.gold);
+    // En duo, le score est l'or des deux joueurs ensemble
+    let score = player.gold;
+    if (duo) {
+        score = player.gold + player2.gold;
+    }
+    saveScore(nom, score);
     montrerScores();
 }
 
 // ========================================
 // INFLIGER DES DEGATS AU JOUEUR
 // ========================================
-export function damagePlayer(damage, drawMap) {
-    player.hp = player.hp - damage;
+export function damagePlayer(p, damage, drawMap) {
+    p.hp = p.hp - damage;
     addMessage(
-        "Vous subissez " + damage + " dégât(s) !",
+        getName(p) + " subit " + damage + " dégât(s) !",
         "combat"
     );
     addMessage(
-        "PV restants : " + player.hp + " / " + player.maxHp,
+        "PV restants : " + p.hp + " / " + p.maxHp,
         "warning"
     );
     // Vérifier si le joueur est mort
-    if (player.hp <= 0) {
-        player.hp = 0;
-        setGameOver(true);
-        jouerMort();
-        addMessage("Vous êtes mort !", "combat");
-        addMessage("Fin de la partie.", "combat");
+    if (p.hp <= 0) {
+        p.hp = 0;
+        // Plus personne en vie : fin de la partie
+        if (getAlivePlayers().length === 0) {
+            setGameOver(true);
+            jouerMort();
+            addMessage("Tout le monde est mort !", "combat");
+            addMessage("Fin de la partie.", "combat");
+        }
+        // L'autre joueur est encore en vie
+        else {
+            addMessage(getName(p) + " est KO ! Prenez l'escalier pour le ramener.", "combat");
+        }
     }
     drawMap();
     // On attend un peu pour que l'écran de mort s'affiche avant la question
-    if (player.hp <= 0) {
+    if (gameOver) {
         setTimeout(enregistrerScore, 300);
     }
 }
@@ -77,7 +94,7 @@ export function damagePlayer(damage, drawMap) {
 // ========================================
 //  ATTAQUER LES ENNEMIS
 // ========================================
-export function attackEnemy(enemyIndex, drawMap) {
+export function attackEnemy(p, enemyIndex, drawMap) {
     let enemy = enemies[enemyIndex];
     // infliger degat
     enemy.hp = enemy.hp - 1;
@@ -86,7 +103,7 @@ export function attackEnemy(enemyIndex, drawMap) {
     // verifier si mort
     if (enemy.hp <= 0) {
         compterEnnemi();
-        player.gold = player.gold + enemy.gold;
+        p.gold = p.gold + enemy.gold;
         enemies.splice(enemyIndex, 1);
         addMessage("Gobelin vaincu !", "success");
         addMessage("Vous obtenez 10 pièces d'or.", "success");
