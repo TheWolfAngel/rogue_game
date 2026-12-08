@@ -1,0 +1,182 @@
+/* ========================================
+   VERSION MOBILE
+   ======================================== */
+
+/* Les boutons tactiles sont cachés sur ordinateur */
+#boutons-tactiles {
+    display: none;
+}
+
+@media (max-width: 800px) {
+
+    :root {
+        --case: min(9vw, 36px);
+    }
+
+    body {
+        margin: 0;
+        padding: 6px 6px 190px;
+        touch-action: manipulation;
+        overscroll-behavior: none;
+    }
+
+    h1 {
+        font-size: 20px;
+        margin: 4px 0;
+    }
+
+    #stats {
+        font-size: 15px;
+        margin: 4px 0;
+    }
+
+    /* Le jeu et le journal passent l'un sous l'autre */
+    #game-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    #game-area {
+        flex: none;
+        width: 100%;
+    }
+
+    /* La carte devient une caméra qui suit le joueur */
+    #game {
+        display: block;
+        position: relative;
+        box-sizing: border-box;
+        width: 100%;
+        height: 44vh;
+        height: 44dvh;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .row {
+        width: max-content;
+    }
+
+    .cell {
+        flex: none;
+        width: var(--case);
+        height: var(--case);
+        font-size: calc(var(--case) * 0.7);
+    }
+
+    /* Journal compact */
+    #journal {
+        width: auto;
+        height: 110px;
+        padding: 6px;
+    }
+
+    #journal h2 {
+        font-size: 14px;
+        margin: 0;
+        padding-bottom: 4px;
+    }
+
+    #messages {
+        height: 70px;
+    }
+
+    #messages p {
+        font-size: 12px;
+        padding: 4px;
+    }
+
+    /* Boutons tactiles en bas de l'écran */
+    #boutons-tactiles {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+        background: rgba(17, 17, 17, 0.92);
+        border-top: 2px solid #555;
+        z-index: 5;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+    }
+
+    #boutons-tactiles .croix {
+        display: grid;
+        grid-template-columns: repeat(3, 64px);
+        grid-template-rows: repeat(2, 64px);
+        gap: 8px;
+    }
+
+    #boutons-tactiles .haut {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    #boutons-tactiles .gauche {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    #boutons-tactiles .bas {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    #boutons-tactiles .droite {
+        grid-column: 3;
+        grid-row: 2;
+    }
+
+    #boutons-tactiles .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    #boutons-tactiles button {
+        width: 64px;
+        height: 64px;
+        background: #2a2742;
+        color: #ffd166;
+        border: 2px solid #ffd166;
+        border-radius: 14px;
+        font-size: 28px;
+        touch-action: manipulation;
+    }
+
+    #boutons-tactiles button:active {
+        background: #ffd166;
+        color: #1d1b2e;
+    }
+
+    /* Bouton Scores plus petit */
+    .scores-bouton {
+        top: 6px;
+        right: 6px;
+        padding: 4px 10px;
+        font-size: 13px;
+    }
+
+    /* Tableau des scores adapté à l'écran */
+    .scores-fenetre {
+        box-sizing: border-box;
+        width: 92vw;
+        max-height: 85vh;
+        overflow: auto;
+    }
+
+    .scores-cadre {
+        padding: 12px;
+    }
+
+    .scores-cadre th,
+    .scores-cadre td {
+        padding: 6px 4px;
+        font-size: 12px;
+    }
+}

@@ -137,3 +137,47 @@ h1 {
     font-size: 30px;
     margin-top: 20px;
 }
+
+/* ========================================
+   BROUILLARD DE GUERRE
+   ======================================== */
+
+/* Cases jamais découvertes */
+.cell.unexplored {
+    background-color: #000000;
+    color: transparent;
+}
+
+/* Cases découvertes mais hors de vue */
+.cell.explored {
+    opacity: 0.4;
+}
+
+/* ===== Escalier ====*/
+.cell.stairs{
+    color: #9be37a;
+    font-weight: bold;
+}
+
+/* ===== Nouvelle interface (canvas) ===== */
+#game {
+    display: none;
+}
+#stats{
+    display: none;
+}
+#canvas {
+    max-width: 100%;
+    border: 2px solid #7a6a8c;
+}
+
+/* ===== Minicarte (à côté du jeu) ===== */
+#minimap {
+    display: block;
+    margin: 0 auto 10px;
+    border: 2px solid #7a6a8c;
+}
+
+#messages {
+    height: 300px;
+}

@@ -27,3 +27,21 @@ export function getPlayerSymbol() {
     }
     return "@";
 }
+
+
+// Retourne le symbole du joueur 2 (mode duo).
+// S'il n'a rien choisi, on garde l'elfe.
+export function getPlayer2Symbol() {
+    let id = null;
+
+    try {
+        id = localStorage.getItem("personnageJoueur2");
+    } catch (erreur) {
+        id = null;
+    }
+
+    if (symboles[id] !== undefined) {
+        return symboles[id];
+    }
+    return "🧝";
+}
