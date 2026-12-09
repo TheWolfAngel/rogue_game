@@ -3,7 +3,7 @@
 // ========================================
 
 // La musique de fond (le chemin part de la page html)
-const musique = new Audio("./sons/musique.mp3");
+const musique = new Audio("./sons/Musique.mp3");
 musique.loop = true;
 musique.volume = 0.4;
 
