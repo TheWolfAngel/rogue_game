@@ -10,12 +10,12 @@
 @media (max-width: 800px) {
 
     :root {
-        --case: min(9vw, 36px);
+        --case: min(5vw, 22px);
     }
 
     body {
         margin: 0;
-        padding: 6px 6px 190px;
+        padding: 6px 6px 100px;
         touch-action: manipulation;
         overscroll-behavior: none;
     }
@@ -48,8 +48,8 @@
         position: relative;
         box-sizing: border-box;
         width: 100%;
-        height: 44vh;
-        height: 44dvh;
+        height: 55vh;
+        height: 55dvh;
         padding: 0;
         overflow: hidden;
     }

@@ -35,15 +35,37 @@ function creerBoutonsTactiles() {
 
 // Fait défiler la carte pour garder le joueur au centre
 function suivreJoueur() {
-    const zone = document.getElementById("game-area");
+    if (window.innerWidth > 800) {
+        return;
+    }
+
+    const zone = document.getElementById("game");
     const joueur = document.querySelector(".player");
+
     if (zone === null || joueur === null) {
         return;
     }
-    zone.scrollLeft = joueur.offsetLeft - zone.clientWidth / 2;
-    zone.scrollTop = joueur.offsetTop - zone.clientHeight / 2;
-}
 
+    const x = joueur.offsetLeft;
+    const y = joueur.offsetTop;
+    const marge = joueur.offsetWidth;
+
+    // Déplacement horizontal de la caméra
+    if (x < zone.scrollLeft + marge) {
+        zone.scrollLeft = x - marge;
+    }
+    else if (x + joueur.offsetWidth > zone.scrollLeft + zone.clientWidth - marge) {
+        zone.scrollLeft = x + joueur.offsetWidth - zone.clientWidth + marge;
+    }
+
+    // Déplacement vertical de la caméra
+    if (y < zone.scrollTop + marge) {
+        zone.scrollTop = y - marge;
+    }
+    else if (y + joueur.offsetHeight > zone.scrollTop + zone.clientHeight - marge) {
+        zone.scrollTop = y + joueur.offsetHeight - zone.clientHeight + marge;
+    }
+}
 // Chaque fois que la carte est redessinée, on suit le joueur
 function surveillerCarte() {
     const carte = document.getElementById("game");
