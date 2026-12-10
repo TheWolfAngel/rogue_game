@@ -79,6 +79,12 @@
 </head>
 <body>
 
+  <p id="verification-connexion">
+    Vérification de la connexion...
+</p>
+
+<div id="selection-contenu" hidden>
+
 <h1 id="titre">Choisis ton personnage</h1>
 <p id="consigne">Clique sur un personnage, puis sur Jouer.</p>
 
@@ -86,6 +92,8 @@
 <p id="message"></p>
 <button id="boutonJouer" onclick="commencerPartie('solo')" disabled>Jouer seul</button>
 <button id="boutonDuo" onclick="commencerPartie('duo')" disabled>Jouer à deux</button>
+
+</div> 
 
 <script>
   // Liste des personnages.
@@ -240,6 +248,28 @@
   }
   afficherPersonnages();
 </script>
+
+
+<!-- Vérifier la connexion avant d'afficher les personnages -->
+<script type="module">
+
+    import { verifierConnexion }
+        from "./java_scrit/protection.js";
+
+    const autorise = await verifierConnexion();
+
+    if (autorise) {
+        document.getElementById(
+            "verification-connexion"
+        ).hidden = true;
+
+        document.getElementById(
+            "selection-contenu"
+        ).hidden = false;
+    }
+
+</script>
+
 
 </body>
 </html>
