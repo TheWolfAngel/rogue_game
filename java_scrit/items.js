@@ -1,5 +1,8 @@
-import { player, potions } from "./state.js";
+import { potions, getName } from "./state.js";
 import { addMessage } from "./journal.js";
+import { jouerPotion } from "./sons.js";
+import { compterPotion } from "./scores.js";
+
 
 // ========================================
 // CRÉER LES POTIONS
@@ -44,15 +47,17 @@ export function isPotionAt(x, y) {
 // ========================================
 // COLLECT DES POTIONS
 // ========================================
-export function collectPotion(x, y) {
+export function collectPotion(p, x, y) {
     for (let i = 0; i < potions.length; i++) {
         if (
             potions[i].x === x &&
             potions[i].y === y
         ) {
-            player.potions++;
+            p.potions++;
+            jouerPotion();
+            compterPotion();
             addMessage(
-                "Vous avez ramassé une potion de soin !",
+                getName(p) + " ramasse une potion de soin !",
                 "success"
             );
             potions.splice(i, 1);

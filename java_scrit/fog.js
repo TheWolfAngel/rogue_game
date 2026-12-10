@@ -1,5 +1,4 @@
-
-import { mapWidth, mapHeight, player } from "./state.js";
+import { mapWidth, mapHeight, getAlivePlayers } from "./state.js";
 
 // Mémorise les cases déjà découvertes
 const explored = [];
@@ -23,12 +22,15 @@ export function initFog() {
 
 // Vérifie si une case est proche du joueur
 export function isVisible(x, y) {
-    const distanceX = Math.abs(x - player.x);
-    const distanceY = Math.abs(y - player.y);
-
-    return distanceX <= 2 && distanceY <= 2;
+    for (const p of getAlivePlayers()) {
+        const distanceX = Math.abs(x - p.x);
+        const distanceY = Math.abs(y - p.y);
+        if (distanceX <= 2 && distanceY <= 2) {
+            return true;
+        }
+    }
+    return false;
 }
-
 // Enregistre les cases découvertes
 export function updateFog() {
     for (let y = 0; y < mapHeight; y++) {
