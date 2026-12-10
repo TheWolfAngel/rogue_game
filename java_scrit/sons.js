@@ -3,7 +3,7 @@
 // ========================================
 
 // La musique de fond (le chemin part de la page html)
-const musique = new Audio("../sons/musique.mp3");
+const musique = new Audio("./sons/Musique.mp3");
 musique.loop = true;
 musique.volume = 0.4;
 
@@ -33,9 +33,9 @@ document.addEventListener("keydown", basculerSon);
 // ========================================
 // BRUITAGES
 // ========================================
-const sonAttaque = new Audio("../sons/attaque.mp3");
-const sonPotion = new Audio("../sons/potion.mp3");
-const sonMort = new Audio("../sons/mort.mp3");
+const sonAttaque = new Audio("./sons/attaque.mp3");
+const sonPotion = new Audio("./sons/potion.mp3");
+const sonMort = new Audio("./sons/mort.mp3");
 
 function jouerSon(son) {
     son.muted = musique.muted;
