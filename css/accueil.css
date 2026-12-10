@@ -1,0 +1,95 @@
+
+:root {
+    --fond: #1d142e;
+    --carte: #281c3c;
+    --texte: #f7f4ff;
+    --dore: #ffd166;
+    --contour: #8f6cac;
+    --texte-secondaire: #c8bddb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+.accueil {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 42px 55px;
+}
+
+/* Haut de page : titre à gauche, connexion à droite */
+.haut-accueil {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(350px, 0.95fr);
+    align-items: center;
+    gap: 38px;
+    margin-bottom: 38px;
+}
+
+.presentation { padding: 15px 0; }
+
+.nom-jeu {
+    margin: 0 0 50px;
+    font-size: clamp(32px, 3.7vw, 55px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    white-space: nowrap;
+}
+
+.etoile { color: var(--dore); font-size: 0.75em; }
+
+.presentation h1 {
+    margin: 0;
+    font-size: clamp(36px, 4.2vw, 64px);
+    line-height: 1.18;
+    letter-spacing: -1px;
+    font-style: italic;
+    font-weight: 800;
+}
+
+.presentation h1 span {
+    color: var(--dore);
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 12px;
+}
+
+.slogan {
+    margin: 50px 0 0;
+    font-size: clamp(23px, 2.5vw, 34px);
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.slogan span { color: var(--dore); padding: 0 5px; }
+
+/* Carte de connexion compacte */
+.auth-card {
+    width: 100%;
+    max-width: 480px;
+    justify-self: end;
+    background: var(--carte);
+    border: 2px solid var(--contour);
+    border-radius: 22px;
+    padding: 25px 30px 24px;
+}
+
+.auth-card h2 {
+    margin: 0 0 19px;
+    color: var(--dore);
+    font-size: clamp(24px, 2.5vw, 34px);
+    line-height: 1.2;
+}
+
+form { display: flex; flex-direction: column; gap: 10px; }
+
+label { font-size: 15px; font-weight: 700; }

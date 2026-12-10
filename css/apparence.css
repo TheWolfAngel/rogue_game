@@ -181,3 +181,34 @@ h1 {
 #messages {
     height: 300px;
 }
+/* =========================
+   BOUTON DECONNEXION
+   ========================= */
+/* Bouton de déconnexion */
+#bouton-deconnexion {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    z-index: 999;
+
+    background: #ffd166;
+    color: #1d1b2e;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 12px;
+
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#bouton-deconnexion:hover {
+    background: #f6c84f;
+}
+
+
+#bouton-deconnexion:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}

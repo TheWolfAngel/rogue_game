@@ -6,75 +6,165 @@
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
-    <title>Rogue Game - Authentification</title>
+
+    <title>Rogue Game - Accueil</title>
+
+    <!-- CSS de la page d'accueil -->
+    <link rel="stylesheet" href="./css/accueil.css">
 </head>
 
 <body>
 
-    <h1>Rogue Game</h1>
+    <main class="accueil">
 
-    <main>
+        <!-- PARTIE SUPERIEURE -->
+        <div class="haut-accueil">
 
-        <!-- INSCRIPTION -->
-        <section>
-            <h2>Créer un compte</h2>
+            <!-- PRESENTATION DU JEU -->
+            <section class="presentation">
 
-            <form id="form-inscription">
+                <p class="nom-jeu">
+                    <span class="etoile">✦</span>
+                    ⚔️ Rogue Game
+                    <span class="etoile">✦</span>
+                </p>
 
-                <label for="pseudo">Nom d'utilisateur</label>
-                <input type="text"
-                       id="pseudo"
-                       minlength="3"
-                       maxlength="20"
-                       required>
+                <h1>
+                    Entre dans le
+                    <span>donjon.</span>
+                </h1>
 
-                <label for="email-inscription">Courriel</label>
-                <input type="email"
-                       id="email-inscription"
-                       required>
+                <p class="slogan">
+                    Explore
+                    <span>•</span>
+                    Combats
+                    <span>•</span>
+                    Survis
+                </p>
 
-                <label for="mdp-inscription">Mot de passe</label>
-                <input type="password"
-                       id="mdp-inscription"
-                       minlength="8"
-                       autocomplete="new-password"
-                       required>
+            </section>
 
-                <button type="submit">S'inscrire</button>
+            <!-- AUTHENTIFICATION -->
+            <section class="auth-card">
 
-            </form>
+                <h2>Rejoins l'aventure !</h2>
+
+                <!-- CONNEXION -->
+                <form id="form-connexion">
+
+                    <label for="email-connexion">
+                        Courriel
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email-connexion"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="mdp-connexion">
+                        Mot de passe
+                    </label>
+
+                    <input
+                        type="password"
+                        id="mdp-connexion"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button type="submit">
+                        Se connecter
+                    </button>
+
+                </form>
+
+                <div class="separateur">
+                    <span>ou</span>
+                </div>
+
+                <!-- INSCRIPTION -->
+                <details class="inscription">
+
+                    <summary>
+                        Créer un compte
+                    </summary>
+
+                    <form id="form-inscription">
+
+                        <label for="pseudo">
+                            Nom d'utilisateur
+                        </label>
+
+                        <input
+                            type="text"
+                            id="pseudo"
+                            minlength="3"
+                            maxlength="20"
+                            required
+                        >
+
+                        <label for="email-inscription">
+                            Courriel
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email-inscription"
+                            required
+                        >
+
+                        <label for="mdp-inscription">
+                            Mot de passe
+                        </label>
+
+                        <input
+                            type="password"
+                            id="mdp-inscription"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button type="submit">
+                            S'inscrire
+                        </button>
+
+                    </form>
+
+                </details>
+
+                <!-- MESSAGES SUPABASE -->
+                <p id="auth-message"
+                   role="status"
+                   aria-live="polite">
+                </p>
+
+            </section>
+
+        </div>
+
+        <!-- APERCU DU DONJON -->
+        <section class="apercu">
+
+            <h2>🏰 Aperçu du donjon</h2>
+
+            <img
+                src="./images/apercu-donjon.png"
+                alt="Aperçu du donjon avec un chevalier,
+                un monstre, un coffre et une potion"
+            >
+
         </section>
-
-        <!-- CONNEXION -->
-        <section>
-            <h2>Déjà inscrit ?</h2>
-
-            <form id="form-connexion">
-
-                <label for="email-connexion">Courriel</label>
-                <input type="email"
-                       id="email-connexion"
-                       required>
-
-                <label for="mdp-connexion">Mot de passe</label>
-                <input type="password"
-                       id="mdp-connexion"
-                       required>
-
-                <button type="submit">Se connecter</button>
-
-            </form>
-        </section>
-
-        <!-- MESSAGE DE CONFIRMATION -->
-        <p id="auth-message"
-           role="status"
-           aria-live="polite"></p>
 
     </main>
 
-    <script type="module"
-            src="./java_scrit/auth.js"></script>
+    <!-- AUTHENTIFICATION SUPABASE -->
+    <script
+        type="module"
+        src="./java_scrit/auth.js">
+    </script>
 
 </body>
 </html>
