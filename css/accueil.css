@@ -89,7 +89,98 @@ body {
     font-size: clamp(24px, 2.5vw, 34px);
     line-height: 1.2;
 }
-
 form { display: flex; flex-direction: column; gap: 10px; }
 
 label { font-size: 15px; font-weight: 700; }
+
+
+/* CODE QR VERSION MOBILE */
+
+.qr-mobile {
+    text-align: center;
+    margin: 30px auto;
+    padding: 20px;
+    color: #ffd166;
+}
+
+.qr-mobile img {
+    background-color: white;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid #ffd166;
+}
+
+.qr-mobile p {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+/* ADAPTATION DE LA PAGE D'ACCUEIL SUR MOBILE */
+
+@media (max-width: 800px) {
+
+    .accueil {
+        padding: 20px 15px;
+    }
+
+    .haut-accueil {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .presentation {
+        text-align: center;
+        padding: 10px 0;
+    }
+
+    .nom-jeu {
+        font-size: 28px;
+        margin-bottom: 25px;
+        white-space: normal;
+    }
+
+    .presentation h1 {
+        font-size: 36px;
+    }
+
+    .slogan {
+        font-size: 18px;
+        margin-top: 25px;
+        white-space: normal;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 480px;
+        justify-self: center;
+        padding: 20px;
+    }
+
+    .auth-card input {
+        width: 100%;
+        min-height: 42px;
+        font-size: 16px;
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+    .auth-card button {
+        width: 100%;
+        min-height: 42px;
+        font-size: 16px;
+    }
+
+    .apercu img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .apercu h2 {
+        font-size: 22px;
+    }
+
+    .qr-mobile {
+        display: none;
+    }
+}
