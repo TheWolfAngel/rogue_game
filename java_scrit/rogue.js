@@ -239,14 +239,14 @@ document.addEventListener("keydown", function(event) {
         usePotion(player);
     }
 
-    // ===== JOUEUR 2 : ZQSD + E (seulement en duo) =====
-    else if (duo && key === "z") {
+    // ===== JOUEUR 2 : WASD + E (seulement en duo) =====
+    else if (duo && key === "w") {
         movePlayer(player2, 0, -1, drawMap);
     }
     else if (duo && key === "s") {
         movePlayer(player2, 0, 1, drawMap);
     }
-    else if (duo && key === "q") {
+    else if (duo && key === "a") {
         movePlayer(player2, -1, 0, drawMap);
     }
     else if (duo && key === "d") {
@@ -297,6 +297,6 @@ try {
 }
 setDuo(mode === "duo");
 if (duo) {
-    addMessage("Mode duo ! J1 : flèches + Entrée. J2 : ZQSD + E.", "info");
+    addMessage("Mode duo ! J1 : flèches + Entrée. J2 : WASD + E.", "info");
 }
 startFloor();
