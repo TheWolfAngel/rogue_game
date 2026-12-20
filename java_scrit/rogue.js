@@ -55,6 +55,9 @@ import {
     isExplored
 } from "./fog.js";
 
+// Boutique 
+import { installerBoutique } from "./boutique.js";
+
 
 // ========================================
 // UTILISER LES POTIONS
@@ -300,3 +303,4 @@ if (duo) {
     addMessage("Mode duo ! J1 : flèches + Entrée. J2 : WASD + E.", "info");
 }
 startFloor();
+installerBoutique(drawMap);
