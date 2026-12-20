@@ -55,7 +55,23 @@ Déplacez-vous vers la case d’un ennemi pour l’attaquer. En fin de partie, a
 | `java_scrit/auth.js`, `protection.js`, `supabase-config.js` | Authentification, contrôle d’accès et configuration Supabase |
 | `images/`, `sons/` | Ressources visuelles et sonores |
 
-## Contributions 
+## Contributions des membres
+ Vincent :
+
+ Axel:
+
+
+Deborah Yassi:
+
+
+Dolores Nyanse:
+- Intégration de l’inscription et de la connexion avec Supabase et travail sur la page d’accueil.
+- Mise en place du brouillard de guerre pendant l’exploration du donjon.
+- Développement et mise en forme de la boutique. Elle vérifie le solde du joueur, retire 30 pièces lors   d’un achat réussi, ajoute une potion à son inventaire et actualise l’affichage.
+- Préparation du questionnaire de test d’utilisabilité et evaluation des resultats.
+- Rédaction du Readme. 
+
+
 
 
 
