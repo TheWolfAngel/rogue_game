@@ -212,3 +212,62 @@ h1 {
   transform: translateY(-1px);
   opacity: 0.95;
 }
+.boutique {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: 100%;
+    margin: 0 0 12px;
+    padding: 12px;
+    border: 1px solid #ffd477;
+    border-radius: 10px;
+    background: #211b2d;
+    text-align: left;
+}
+
+.boutique > summary {
+    color: #ffd477;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.boutique[open] > summary {
+    margin-bottom: 10px;
+}
+
+.boutique > button {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid #ffd477;
+    border-radius: 7px;
+    background: #ffd477;
+    color: #231a11;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.boutique > button + button {
+    margin-top: 8px;
+}
+
+.boutique > button:hover {
+    background: #ffe6a6;
+}
+
+.boutique > :focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+.boutique > [role="status"] {
+    margin: 8px 0 0;
+    color: #ffe6a6;
+    font-size: 0.85rem;
+}
+
+.boutique > [role="status"]:empty {
+    margin: 0;
+}
