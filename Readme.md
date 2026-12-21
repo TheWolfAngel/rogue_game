@@ -107,9 +107,9 @@ rogue_game/
  - Interface du donjon
 
 Deborah Yassi:
--Intégration du choix de personnage
--Intégration du son et de la version mobile
--calcul du meilleur score.
+- Intégration du choix de personnage
+- Intégration du son et de la version mobile
+- calcul du meilleur score.
 
 Dolores Nyanse:
 - Intégration de l’inscription et de la connexion avec Supabase et travail sur la page d’accueil.
