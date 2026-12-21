@@ -99,7 +99,7 @@ rogue_game/
 ## Contributions des membres
  Vincent :
  - Construction du jeu 
- - Combat er remcpenses
+ - Combat er recompenses
  - Pv et soin
 
  Axel:
