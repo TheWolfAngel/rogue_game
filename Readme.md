@@ -19,7 +19,7 @@ Rogue Game est un jeu de donjon développé dans le cadre du cours **8WEB101** �
 Déplacez-vous vers la case d’un ennemi pour l’attaquer. En fin de partie, appuyez sur **R** pour recommencer.
 
 ## Fonctionnalités
-
+- **Choix du personnage.** Avant d’entrer dans le donjon, le joueur choisit son personnage parmi quatre options : le chevalier, la magicienne, l’archer et le robot. Le personnage choisi apparaît ensuite dans le donjon.
 - **Exploration.** Le brouillard de guerre dévoile les zones du donjon au fil des déplacements. La mini-carte aide à se repérer.
 - **Combat et soins.** Les combats peuvent coûter des points de vie (PV). Ramasser une potion l’ajoute à l’inventaire. L’utiliser rend jusqu’à **3 PV**, selon les PV manquants.
 - **Boutique.** Un ennemi vaincu rapporte **10 pièces d’or**. Dans le panneau **Boutique du donjon**, une potion coûte **30 pièces** et rejoint le même inventaire que les potions trouvées. Un message s’affiche si le solde est insuffisant.
@@ -30,30 +30,71 @@ Déplacez-vous vers la case d’un ennemi pour l’attaquer. En fin de partie, a
 
 ## Technologies
 
-| Technologie | Rôle |
+|| Rôle | Technologies |
 | --- | --- |
-| HTML, CSS et JavaScript | Pages, interface et logique du jeu |
-| **Canvas 2D** | Dessin du donjon et de la mini-carte à l’aide de deux éléments `<canvas>` |
-| Supabase JavaScript | Inscription, connexion et vérification de la session |
-| GitHub Pages | Publication de la version jouable |
+| Structure des pages d’accueil, de sélection du personnage et de jeu | HTML |
+| Présentation et adaptation des interfaces aux écrans mobiles | CSS |
+| Interactions et logique du jeu côté navigateur | JavaScript |
+| Affichage du donjon et de la mini-carte | API Canvas 2D |
+| Création et mise à jour des éléments de l’interface, dont la boutique et le journal | API DOM |
+| Stockage des choix de personnage et des meilleurs scores dans le navigateur | Web Storage (`localStorage`) |
+| Lecture de la musique et des bruitages | Audio HTML (`Audio()`) |
+| Inscription, connexion et gestion de la session | Supabase Authentication |
+| Communication avec Supabase | Bibliothèque `@supabase/supabase-js` |
+| Publication du jeu en ligne | GitHub Pages |
 
 **Technologie explorée pour ce projet.** Canvas 2D donne accès à une surface de dessin dans le navigateur. Le module `affichage.js` obtient un contexte de dessin avec `getContext("2d")` pour le donjon et un autre pour la mini-carte.
 
 ## Organisation du code
 
-| Fichier ou dossier | Rôle |
-| --- | --- |
-| `index.html` | Accueil, inscription et connexion |
-| `selection_personnage.html` | Sélection avant la partie |
-| `rogue_ouverture.html` | Écran de jeu, mini-carte et journal |
-| `css/` | Styles de l’accueil, du jeu, des scores et de l’interface mobile |
-| `java_scrit/rogue.js` | Démarrage de la partie, commandes et changement d’étage |
-| `java_scrit/state.js` | État de la partie et des joueurs |
-| `java_scrit/map.js`, `fog.js`, `affichage.js` | Carte, visibilité des cases et rendu |
-| `java_scrit/player.js`, `enemies.js`, `items.js` | Déplacement, ennemis et potions |
-| `java_scrit/boutique.js`, `journal.js` | Achat de potions et messages de jeu |
-| `java_scrit/auth.js`, `protection.js`, `supabase-config.js` | Authentification, contrôle d’accès et configuration Supabase |
-| `images/`, `sons/` | Ressources visuelles et sonores |
+```text
+rogue_game/
+│
+├── index.html                       Accueil, inscription et connexion
+├── selection_personnage.html         Choix du personnage et du mode de jeu
+├── rogue_ouverture.html              Écran du donjon, mini-carte et journal
+│
+├── css/                             Feuilles de style
+│   ├── accueil.css                  Styles de l’accueil et des formulaires
+│   ├── apparence.css                Styles du donjon, du journal et de la boutique
+│   ├── mobile.css                   Adaptation de l’interface de jeu sur mobile
+│   └── scores.css                   Styles de l’affichage des scores
+│
+├── github/
+├── html/
+│
+├── images/                          Ressources visuelles
+│   ├── apercu-donjon.png              Aperçu du jeu sur la page d’accueil
+│   └── qr_rogue_public.png            Code QR vers le jeu publié
+│
+├── java_scrit/                      Modules JavaScript
+│   ├── affichage.js                  Rendu du donjon et de la mini-carte avec Canvas 2D
+│   ├── auth.js                       Inscription et connexion
+│   ├── boutique.js                   Achat de potions avec l’or du joueur
+│   ├── combat.js                     Logique des combats
+│   ├── enemies.js                    Placement et comportement des ennemis
+│   ├── fog.js                        Brouillard de guerre et visibilité des cases
+│   ├── items.js                      Placement et ramassage des potions
+│   ├── journal.js                    Affichage des messages de la partie
+│   ├── map.js                        Génération du donjon et placement de l’escalier
+│   ├── mobile.js                     Commandes tactiles
+│   ├── personnages.js                Choix du personnage et gestion de son symbole
+│   ├── player.js                     Déplacement des joueurs
+│   ├── protection.js                 Vérification de la session et déconnexion
+│   ├── rogue.js                      Démarrage, commandes et changement d’étage
+│   ├── scores.js                     Gestion et affichage des scores
+│   ├── sons.js                       Musique et effets sonores
+│   ├── state.js                      État de la partie et données des joueurs
+│   └── supabase-config.js             Configuration du client Supabase
+│
+├── sons/                            Fichiers audio
+│   ├── attaque.mp3                   Bruitage d’attaque
+│   ├── mort.mp3                      Bruitage de mort
+│   ├── Musique.mp3                   Musique de fond
+│   └── potion.mp3                    Bruitage de potion
+│
+└── Readme.md                        Documentation du projet
+```
 
 ## Contributions des membres
  Vincent :
