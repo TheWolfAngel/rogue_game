@@ -106,15 +106,15 @@ rogue_game/
  - Intégration de l'étage dans le donjon. 
  - Interface du donjon
 
-
 Deborah Yassi:
-- Intégration du choix de personnage 
-- Intégration du son et de la version mobile -calcul du meilleur score.
+-Intégration du choix de personnage
+-Intégration du son et de la version mobile
+-calcul du meilleur score.
 
 Dolores Nyanse:
 - Intégration de l’inscription et de la connexion avec Supabase et travail sur la page d’accueil.
 - Mise en place du brouillard de guerre pendant l’exploration du donjon.
-- Développement et mise en forme de la boutique. Elle vérifie le solde du joueur, retire 30 pièces lors   d’un achat réussi, ajoute une potion à son inventaire et actualise l’affichage.
+- Développement et mise en forme de la boutique. Elle vérifie le solde du joueur, retire 30 pièces lors d’un achat réussi, ajoute une potion à son inventaire et actualise l’affichage.
 - Préparation du questionnaire de test d’utilisabilité et evaluation des resultats.
 - Rédaction du Readme. 
 
