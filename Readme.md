@@ -98,12 +98,18 @@ rogue_game/
 
 ## Contributions des membres
  Vincent :
+ - Construction du jeu 
+ - Combat er remcpenses
+ - Pv et soin
 
  Axel:
+ - Intégration de l'étage dans le donjon. 
+ - Interface du donjon
 
 
 Deborah Yassi:
-
+- Intégration du choix de personnage 
+- Intégration du son et de la version mobile -calcul du meilleur score.
 
 Dolores Nyanse:
 - Intégration de l’inscription et de la connexion avec Supabase et travail sur la page d’accueil.
